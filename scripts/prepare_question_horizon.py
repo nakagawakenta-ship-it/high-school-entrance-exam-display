@@ -27,7 +27,7 @@ d=start
 while d<=end:
     questions=None
     cooldown_used=None
-    for cooldown in (7,5,3):
+    for cooldown in (14,10,7,5,3):
         cutoff=d-timedelta(days=cooldown)
         recent_templates={key for history_day,keys in recent_history if cutoff <= history_day < d for key in keys}
         candidate_seen=set(seen)
