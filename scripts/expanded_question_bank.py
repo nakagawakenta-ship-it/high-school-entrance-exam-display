@@ -44,10 +44,10 @@ def question(kind, r):
             wrong=[x[2] for x in r.sample([x for x in events if x[2]!=detail],3)]
         else:
             era='江戸時代末期' if int(year)<1868 else ('明治時代' if int(year)<1912 else '大正時代')
-            stem=f'次の出来事のうち、{era}に起きたものはどれ？'
-            pool=[x for x in events if (('江戸時代末期' if int(x[0])<1868 else ('明治時代' if int(x[0])<1912 else '大正時代'))==era) and x[1]!=event]
-            wrong=[x[1] for x in r.sample(pool,3)] if len(pool)>=3 else [x[1] for x in r.sample([x for x in events if x[1]!=event],3)]
-            answer=event
+            stem=f'「{event}」が起きた時代はどれ？'
+            answer=era
+            wrong=[x for x in ['江戸時代','明治時代','大正時代','昭和時代'] if x!=era]
+            wrong=r.sample(wrong,3)
         return stem,[answer]+wrong,answer
     if kind == 'grammar':
         mode=r.randrange(8)
