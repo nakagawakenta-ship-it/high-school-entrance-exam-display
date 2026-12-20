@@ -1,4 +1,5 @@
 name: Prepare exam questions through February 2027
+# Rebuild the complete future bank whenever the generator changes.
 on:
   workflow_dispatch:
   push:
