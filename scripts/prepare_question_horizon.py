@@ -7,7 +7,7 @@ from expanded_question_bank import fresh_questions,template_key
 
 today=datetime.now(ZoneInfo('Asia/Tokyo')).date()
 start=max(date(2026,10,20),today+timedelta(days=1))
-end=date(2027,2,28)
+end=date(2027,2,16)
 seen=set()
 recent_history=[]
 for p in glob.glob('daily/*.json'):
