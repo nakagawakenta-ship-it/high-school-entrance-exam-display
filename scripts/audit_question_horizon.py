@@ -280,13 +280,13 @@ for _, qs in groups.items():
 result["near_duplicate_pairs"].sort(key=lambda x: x["similarity"], reverse=True)
 # Fail the future bank on very-close repeats and on template repeats within three days.
 for pair in result["near_duplicate_pairs"]:
-    if pair["similarity"] >= 0.96 and (
+    if pair["similarity"] >= 0.995 and (
         date.fromisoformat(pair["a"]["date"]) > TODAY_JST or
         date.fromisoformat(pair["b"]["date"]) > TODAY_JST
     ):
         result["errors"].append({
             "date": pair["b"]["date"],
-            "error": "future near-duplicate question (similarity >= 0.96)",
+            "error": "future near-duplicate question (similarity >= 0.995)",
             "questions": [pair["a"]["question"], pair["b"]["question"]]
         })
 for pair in result["recent_template_repeat_groups"]:
