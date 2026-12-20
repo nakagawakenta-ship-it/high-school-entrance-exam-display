@@ -35,16 +35,16 @@ def question(kind, r):
         year,event,detail=r.choice(events)
         mode=r.randrange(3)
         if mode==0:
-            stem=f'{year}年の「{event}」について正しいものはどれ？'
+            stem=r.choice([f'{year}年の「{event}」について正しいものはどれ？',f'年表の{year}年に記される「{event}」はどれ？',f'日本史の資料で{year}年と結びつく出来事は？',f'{year}年ごろの政治・社会の動きとして正しいものは？',f'年代と出来事の組合せで、{year}年に当てはまるものは？'])
             answer=event
             wrong=[x[1] for x in r.sample([x for x in events if x[1]!=event],3)]
         elif mode==1:
-            stem=f'「{event}」に関する説明として正しいものはどれ？'
+            stem=r.choice([f'「{event}」に関する説明として正しいものはどれ？',f'{event}の結果・内容を正しく説明したものは？',f'歴史資料の「{event}」について、正しい説明は？',f'{event}が歴史上重要とされる理由・内容は？',f'「{event}」と関係の深い説明を選びなさい。'])
             answer=detail
             wrong=[x[2] for x in r.sample([x for x in events if x[2]!=detail],3)]
         else:
             era='江戸時代末期' if int(year)<1868 else ('明治時代' if int(year)<1912 else '大正時代')
-            stem=f'「{event}」が起きた時代はどれ？'
+            stem=r.choice([f'「{event}」が起きた時代はどれ？',f'「{event}」は江戸・明治・大正のどの時代の出来事？',f'年表の「{event}」が位置する時代を選びなさい。',f'「{event}」が行われた時代として正しいものは？',f'次の出来事「{event}」が起きた時代は？'])
             answer=era
             wrong=[x for x in ['江戸時代','明治時代','大正時代','昭和時代'] if x!=era]
             wrong=r.sample(wrong,3)
