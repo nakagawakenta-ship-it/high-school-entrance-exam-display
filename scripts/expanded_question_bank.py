@@ -8,6 +8,47 @@ def template_key(text):
     return re.sub(r"\s+","",s)
 
 def question(kind, r):
+    if kind == 'modern_history':
+        events=[
+            ('1853','ペリーが浦賀に来航した','幕府に開国を求めた'),
+            ('1854','日米和親条約を結んだ','下田・函館を開港した'),
+            ('1858','日米修好通商条約を結んだ','領事裁判権を認め、関税自主権がなかった'),
+            ('1867','大政奉還が行われた','徳川慶喜が政権を朝廷に返した'),
+            ('1868','五箇条の御誓文が示された','新政府の基本方針を示した'),
+            ('1871','廃藩置県が行われた','藩を廃止して府県を置いた'),
+            ('1872','学制が公布された','全国に学校制度を整えようとした'),
+            ('1873','地租改正が始まった','地価を基準に地租を現金で納めさせた'),
+            ('1874','民撰議院設立建白書が提出された','国会開設を求める動きが始まった'),
+            ('1881','国会開設の勅諭が出された','国会を開く方針が示された'),
+            ('1885','内閣制度が創設された','伊藤博文が初代内閣総理大臣になった'),
+            ('1889','大日本帝国憲法が発布された','天皇主権を基本とする憲法が定められた'),
+            ('1894','日清戦争が始まった','朝鮮をめぐり清と戦った'),
+            ('1895','下関条約が結ばれた','清から台湾などを得た'),
+            ('1902','日英同盟が結ばれた','ロシアの南下に対抗する目的があった'),
+            ('1904','日露戦争が始まった','満州・朝鮮をめぐりロシアと戦った'),
+            ('1910','韓国併合が行われた','日本が韓国を植民地化した'),
+            ('1914','第一次世界大戦が始まった','日本は連合国側で参戦した'),
+            ('1918','米騒動が起きた','米価の急上昇を背景に民衆の運動が広がった'),
+            ('1925','普通選挙法が成立した','満25歳以上の男子に選挙権が認められた'),
+            ('1925','治安維持法が制定された','社会主義運動などを取り締まる目的があった')
+        ]
+        year,event,detail=r.choice(events)
+        mode=r.randrange(3)
+        if mode==0:
+            stem=f'{year}年の出来事として正しいものはどれ？'
+            answer=event
+            wrong=[x[1] for x in r.sample([x for x in events if x[1]!=event],3)]
+        elif mode==1:
+            stem=f'「{event}」に関する説明として正しいものはどれ？'
+            answer=detail
+            wrong=[x[2] for x in r.sample([x for x in events if x[2]!=detail],3)]
+        else:
+            era='江戸時代末期' if int(year)<1868 else ('明治時代' if int(year)<1912 else '大正時代')
+            stem=f'次の出来事のうち、{era}に起きたものはどれ？'
+            pool=[x for x in events if (('江戸時代末期' if int(x[0])<1868 else ('明治時代' if int(x[0])<1912 else '大正時代'))==era) and x[1]!=event]
+            wrong=[x[1] for x in r.sample(pool,3)] if len(pool)>=3 else [x[1] for x in r.sample([x for x in events if x[1]!=event],3)]
+            answer=event
+        return stem,[answer]+wrong,answer
     if kind == 'grammar':
         mode=r.randrange(8)
         if mode==0:
@@ -468,11 +509,50 @@ def question(kind, r):
         frame=r.choice(['Choose the best conjunction to complete the sentence.','Select the word that best connects the ideas.','Which conjunction makes the sentence natural?','Complete the sentence with the most suitable word.','Choose the correct connecting word.','Read the sentence and select the best answer.','Which word best expresses the relationship between the clauses?','Select the most appropriate conjunction.','Choose the word that completes the sentence logically.','Which option best connects the two parts?','Pick the conjunction that fits the meaning.','Complete the sentence using the correct connector.'])
         return frame+' '+stem,opts,answer
     if kind == 'word_order':
-        name=r.choice(['Mika','Ken','Yuta','Rina','Emi','Hana'])
-        obj=r.choice(['English','science','history','math','music','sports','art','geography'])
-        correct=f'{name} is interested in {obj}.'
-        stem=r.choice([f'Choose the correctly ordered sentence: {name} / interested / is / in / {obj}.',f'Put the words in the correct order to make a sentence: {name} / is / in / interested / {obj}.'])
-        return stem,[correct,f'{name} interested is in {obj}.',f'Is {name} in interested {obj}.',f'{name} is in {obj} interested.'],correct
+        name=r.choice(['Mika','Ken','Yuta','Rina','Emi','Hana','Sota','Aki'])
+        mode=r.randrange(8)
+        if mode==0:
+            obj=r.choice(['English','science','history','math','music','geography'])
+            correct=f'{name} is interested in {obj}.'
+            parts=f'{name} / interested / is / in / {obj}'
+            wrong=[f'{name} interested is in {obj}.',f'Is {name} in interested {obj}?',f'{name} is in {obj} interested.']
+        elif mode==1:
+            obj=r.choice(['the library','the museum','the park','the station'])
+            correct=f'{name} went to {obj} yesterday.'
+            parts=f'{name} / went / to / {obj} / yesterday'
+            wrong=[f'{name} went yesterday to {obj}.',f'{name} to went {obj} yesterday.',f'Did {name} went to {obj} yesterday?']
+        elif mode==2:
+            obj=r.choice(['this book','the picture','the letter','the movie'])
+            correct=f'{name} has already read {obj}.'
+            parts=f'{name} / already / has / read / {obj}'
+            wrong=[f'{name} already has read {obj}.',f'{name} has read already {obj}.',f'{name} have already read {obj}.']
+        elif mode==3:
+            verb,place=r.choice([('visit','Kyoto'),('study','English'),('help','other people'),('become','a teacher')])
+            correct=f'{name} wants to {verb} {place}.'
+            parts=f'{name} / wants / to / {verb} / {place}'
+            wrong=[f'{name} to wants {verb} {place}.',f'{name} want to {verb} {place}.',f'Does {name} wants to {verb} {place}?']
+        elif mode==4:
+            verb,obj=r.choice([('open','the window'),('close','the door'),('answer','the question'),('sing','the song')])
+            correct=f'Can you {verb} {obj}?'
+            parts=f'you / can / {verb} / {obj}'
+            wrong=[f'Can {verb} you {obj}?',f'You can {obj} {verb}.',f'Do you can {verb} {obj}?']
+        elif mode==5:
+            place=r.choice(['the book','the bag','the station','the classroom'])
+            correct=f'Where did {name} find {place}?'
+            parts=f'where / did / {name} / find / {place}'
+            wrong=[f'Where {name} did find {place}?',f'Where did find {name} {place}?',f'Where does {name} found {place}?']
+        elif mode==6:
+            reason=r.choice(['because it was raining','because she was tired','because he had a test','because they wanted to help'])
+            correct=f'{name} stayed home {reason}.'
+            parts=f'{name} / stayed / home / {reason}'
+            wrong=[f'{name} stayed {reason} home.',f'{name} stay home {reason}.',f'Did {name} stayed home {reason}?']
+        else:
+            period=r.choice(['for three years','since last April','for a long time','since 2020'])
+            correct=f'{name} has lived here {period}.'
+            parts=f'{name} / has / lived / here / {period}'
+            wrong=[f'{name} lived has here {period}.',f'{name} have lived here {period}.',f'{name} has here lived {period}.']
+        stem=r.choice([f'Put the words in the correct order: {parts}.',f'Rearrange the words to make a natural sentence: {parts}.',f'Choose the correctly ordered sentence: {parts}.'])
+        return stem,[correct]+wrong,correct
     if kind == 'infinitive':
         mode=r.randrange(5)
         if mode==0:
@@ -677,10 +757,14 @@ def fresh_questions(date, used, recent_templates=None):
     seed=int(date.strftime('%Y%m%d')); r=random.Random(seed)
     recent_templates=set(recent_templates or ())
     results=[]
+    # Prioritize the learner's weak areas: daily English word-order practice
+    # and Edo-to-Taisho history, while retaining reading and geography.
+    selected_by_subject = {
+        'english': ['word_order','word_order','word_order','grammar','reading'],
+        'social': ['modern_history','modern_history','history','geography','chronology']
+    }
     for subject, kinds in [('english',EN),('social',SO)]:
-        # Rotate a five-topic window by seven positions so adjacent days do not reuse four of five families.
-        shift=(date.toordinal()*7)%len(kinds)
-        selected=[kinds[(shift+i)%len(kinds)] for i in range(5)]
+        selected=selected_by_subject[subject]
         for index,kind in enumerate(selected,1):
             for _ in range(10000):
                 q,choices,answer=question(kind,r)
