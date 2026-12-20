@@ -1,5 +1,5 @@
 name: Prepare exam questions through February 2027
-# Rebuild the complete future bank whenever the generator changes (validated event-specific history templates with expanded question stems and longer cooldown).
+# Rebuild the complete future bank whenever the generator changes (validated event-specific history templates with expanded question stems and longer cooldown and high-confidence near-duplicate gate).
 on:
   workflow_dispatch:
   push:
