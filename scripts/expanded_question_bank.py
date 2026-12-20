@@ -760,7 +760,7 @@ def fresh_questions(date, used, recent_templates=None):
     # Prioritize the learner's weak areas: daily English word-order practice
     # and Edo-to-Taisho history, while retaining reading and geography.
     selected_by_subject = {
-        'english': ['word_order','word_order','word_order','tense','reading'],
+        'english': ['word_order','tense','reading','passive','relative'],
         'social': ['modern_history','modern_history','history','geography','chronology']
     }
     for subject, kinds in [('english',EN),('social',SO)]:
