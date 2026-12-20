@@ -761,7 +761,7 @@ def fresh_questions(date, used, recent_templates=None):
     # and Edo-to-Taisho history, while retaining reading and geography.
     selected_by_subject = {
         'english': ['word_order','tense','reading','passive','relative'],
-        'social': ['modern_history','modern_history','history','geography','chronology']
+        'social': ['modern_history','modern_history','modern_history','geography','chronology']
     }
     for subject, kinds in [('english',EN),('social',SO)]:
         selected=selected_by_subject[subject]
@@ -770,7 +770,7 @@ def fresh_questions(date, used, recent_templates=None):
                 q,choices,answer=question(kind,r)
                 key=re.sub(r'\s+','',q).casefold()
                 template_id=(subject,kind,template_key(q))
-                if key not in used and (kind == 'modern_history' or template_id not in recent_templates) and len(set(choices))==4 and answer in choices:
+                if key not in used and (template_id not in recent_templates) and len(set(choices))==4 and answer in choices:
                     used.add(key)
                     results.append(dict(id=f'{"eng" if subject=="english" else "soc"}-{date:%Y%m%d}-{index}',subject=subject,topic=kind,question=q,choices=choices,answer=answer))
                     break
