@@ -35,7 +35,7 @@ def question(kind, r):
         year,event,detail=r.choice(events)
         mode=r.randrange(3)
         if mode==0:
-            stem=f'{year}年の出来事として正しいものはどれ？'
+            stem=f'{year}年の「{event}」について正しいものはどれ？'
             answer=event
             wrong=[x[1] for x in r.sample([x for x in events if x[1]!=event],3)]
         elif mode==1:
