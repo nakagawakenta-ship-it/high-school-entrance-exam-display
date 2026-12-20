@@ -9,7 +9,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 START = date(2026, 10, 14)
-END = date(2027, 2, 28)
+END = date(2027, 2, 16)
 TODAY_JST = datetime.now(ZoneInfo("Asia/Tokyo")).date()
 
 result = {
@@ -278,6 +278,23 @@ for _, qs in groups.items():
                     "b": {"date": b["date"], "question": b["question"]}
                 })
 result["near_duplicate_pairs"].sort(key=lambda x: x["similarity"], reverse=True)
+# Fail the future bank on very-close repeats and on template repeats within three days.
+for pair in result["near_duplicate_pairs"]:
+    if pair["similarity"] >= 0.96 and (
+        date.fromisoformat(pair["a"]["date"]) > TODAY_JST or
+        date.fromisoformat(pair["b"]["date"]) > TODAY_JST
+    ):
+        result["errors"].append({
+            "date": pair["b"]["date"],
+            "error": "future near-duplicate question (similarity >= 0.96)",
+            "questions": [pair["a"]["question"], pair["b"]["question"]]
+        })
+for pair in result["recent_template_repeat_groups"]:
+    result["errors"].append({
+        "date": pair["b"]["date"],
+        "error": "future question template repeated within three days",
+        "questions": [pair["a"]["question"], pair["b"]["question"]]
+    })
 result["template_duplicate_group_count"] = len(result["template_duplicate_groups"])
 result["near_duplicate_pair_count"] = len(result["near_duplicate_pairs"])
 result["exact_duplicate_group_count"] = len(result["exact_duplicate_groups"])
